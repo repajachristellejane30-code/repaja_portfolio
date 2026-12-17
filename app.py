@@ -1,13 +1,19 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash
 
-app = Flask(__name__)
+app = Flask(name)
 app.secret_key = "christelle_portfolio_secret_key"
 DB_NAME = "portfolio.db"
 
 
-def init_db():
+def get_db_connection():
     conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -94,8 +100,7 @@ init_db()
 
 @app.route("/", methods=["GET", "POST"])
 def home():
-    conn = sqlite3.connect(DB_NAME)
-    conn.row_factory = sqlite3.Row
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     if request.method == "POST":
@@ -109,13 +114,17 @@ def home():
                 (name, email, content),
             )
             conn.commit()
-            flash("Your note has been tucked safely into the garden (database)!", "success")
             conn.close()
+            flash("Your note has been tucked safely into the garden (database)!", "success")
             return redirect(url_for("home") + "#contact")
+
+        conn.close()
         flash("Please fill out all fields before sending.", "error")
+        return redirect(url_for("home") + "#contact")
 
     projects = cursor.execute("SELECT * FROM projects ORDER BY id ASC").fetchall()
     skill_rows = cursor.execute("SELECT * FROM skills ORDER BY id ASC").fetchall()
+    messages = cursor.execute("SELECT * FROM messages ORDER BY id DESC").fetchall()
     conn.close()
 
     grouped_skills = {}
@@ -126,13 +135,13 @@ def home():
         "index.html",
         projects=projects,
         grouped_skills=grouped_skills,
+        messages=messages,
     )
 
 
 @app.route("/messages")
 def view_messages():
-    conn = sqlite3.connect(DB_NAME)
-    conn.row_factory = sqlite3.Row
+    conn = get_db_connection()
     messages = conn.execute("SELECT * FROM messages ORDER BY id DESC").fetchall()
     conn.close()
 
@@ -142,6 +151,6 @@ def view_messages():
     return output or "<p>No messages yet.</p>"
 
 
-if __name__ == "__main__":
+if name == "main":
     init_db()
     app.run(debug=True)
