@@ -89,96 +89,28 @@
                 <path d="M120 0 C124 18, 145 26, 175 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M480 0 C476 18, 452 26, 422 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M480 0 C484 16, 508 26, 538 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="300" cy="14" r="3.5" fill="#F5B7C8"/>
-                <circle cx="300" cy="9.5" r="2.3" fill="#FDE8EE"/>
-                <circle cx="304.5" cy="14" r="2.3" fill="#FDE8EE"/>
-                <circle cx="300" cy="18.5" r="2.3" fill="#FDE8EE"/>
-                <circle cx="295.5" cy="14" r="2.3" fill="#FDE8EE"/>
             </svg>
             <h2>About Me</h2>
-            <p class="about-text">I enjoy making and learning new things.</p>
+            <p>A student learning step by step, growing projects and ideas with curiosity.</p>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills">
-            <div class="section-heading">
-                <h2>Skills</h2>
-                <svg class="tiny-flower" viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="4.5" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="15.5" cy="10" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="10" cy="15.5" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="4.5" cy="10" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="10" cy="10" r="2.6" fill="#8AB69A"/>
-                </svg>
-            </div>
-            <div class="cards-grid">
-                {% for category, items in grouped_skills.items() %}
-                <div class="botanical-card">
-                    <h3>{{ category }}</h3>
-                    <ul class="skill-list">
-                        {% for item in items %}
-                        <li>
-                            <strong>{{ item.name }}</strong>
-                            <span>{{ item.summary }}</span>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+        <!-- Comments Section -->
+        <section id="comments" class="rooted-box">
+            <h2>Classmate Comments</h2>
+            {% if comments %}
+                {% for comment in comments %}
+                    <div class="comment-card">
+                        <p>
+                            <strong>{{ comment["name"] }}</strong>
+                            <span>({{ comment["email"] }})</span>
+                        </p>
+                        <p>{{ comment["content"] }}</p>
+                    </div>
                 {% endfor %}
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <div class="section-heading">
-                <h2>Things I'm Making</h2>
-                <svg class="tiny-flower" viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="4.5" r="3.2" fill="#E99BB3"/>
-                    <circle cx="15.5" cy="10" r="3.2" fill="#E99BB3"/>
-                    <circle cx="10" cy="15.5" r="3.2" fill="#E99BB3"/>
-                    <circle cx="4.5" cy="10" r="3.2" fill="#E99BB3"/>
-                    <circle cx="10" cy="10" r="2.6" fill="#77A387"/>
-                </svg>
-            </div>
-            <div class="cards-grid">
-                {% for project in projects %}
-                <div class="botanical-card">
-                    <h3>{{ project.title }}</h3>
-                    <p>{{ project.description }}</p>
-                    <span class="chip">{{ project.tech_stack }}</span>
-                </div>
-                {% endfor %}
-            </div>
-        </section>
-
-        <!-- Contact Form Backed by Flask + SQLite -->
-        <section id="contact">
-            <div class="section-heading">
-                <h2>Leave a Note</h2>
-                <svg class="tiny-flower" viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="4.5" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="15.5" cy="10" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="10" cy="15.5" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="4.5" cy="10" r="3.2" fill="#F7C5D5"/>
-                    <circle cx="10" cy="10" r="2.6" fill="#8AB69A"/>
-                </svg>
-            </div>
-            <form method="POST" action="/">
-                <input type="text" name="name" placeholder="Your name" required>
-                <input type="email" name="email" placeholder="Your email" required>
-                <textarea name="message" rows="4" placeholder="Write a note or message..." required></textarea>
-                <button type="submit">Send Note</button>
-            </form>
+            {% else %}
+                <p>No comments yet.</p>
+            {% endif %}
         </section>
     </main>
-
-    <footer>
-        <p>
-            <a href="mailto:repajachristellejane30@gmail.com" class="email-link">repajachristellejane30@gmail.com</a>
-        </p>
-        <p class="footer-sub">
-            <a href="/messages">View Saved Notes (SQLite)</a>
-        </p>
-    </footer>
 </body>
 </html>
