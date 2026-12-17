@@ -153,6 +153,5 @@ def view_messages():
         output += f"<p><strong>{msg['name']}</strong> ({msg['email']}):<br>{msg['content']}</p><hr>"
     return output or "<p>No messages yet.</p>"
 
-    init_db()
 if __name__ == "__main__":
     app.run(debug=True)
