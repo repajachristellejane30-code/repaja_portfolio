@@ -1,7 +1,7 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash
 
-app = Flask(__name__)
+app = Flask(name)
 app.secret_key = "christelle_portfolio_secret_key"
 DB_NAME = "portfolio.db"
 
@@ -89,6 +89,9 @@ def init_db():
     conn.close()
 
 
+init_db()
+
+
 @app.route("/", methods=["GET", "POST"])
 def home():
     conn = sqlite3.connect(DB_NAME)
@@ -111,21 +114,6 @@ def home():
             return redirect(url_for("home") + "#contact")
         flash("Please fill out all fields before sending.", "error")
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS projects (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT,
-        description TEXT
-    )
-""")
-cursor.execute("""
-    CREATE TABLE IF NOT EXISTS skills (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        category TEXT
-    )
-""")
-conn.commit()
     projects = cursor.execute("SELECT * FROM projects ORDER BY id ASC").fetchall()
     skill_rows = cursor.execute("SELECT * FROM skills ORDER BY id ASC").fetchall()
     conn.close()
@@ -153,5 +141,7 @@ def view_messages():
         output += f"<p><strong>{msg['name']}</strong> ({msg['email']}):<br>{msg['content']}</p><hr>"
     return output or "<p>No messages yet.</p>"
 
-if __name__ == "__main__":
+
+if name == "main":
+    init_db()
     app.run(debug=True)
