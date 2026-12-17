@@ -111,6 +111,21 @@ def home():
             return redirect(url_for("home") + "#contact")
         flash("Please fill out all fields before sending.", "error")
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS projects (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT,
+        description TEXT
+    )
+""")
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS skills (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        category TEXT
+    )
+""")
+conn.commit()
     projects = cursor.execute("SELECT * FROM projects ORDER BY id ASC").fetchall()
     skill_rows = cursor.execute("SELECT * FROM skills ORDER BY id ASC").fetchall()
     conn.close()
