@@ -1,7 +1,7 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash
 
-app = Flask(name)
+app = Flask(__name__)
 app.secret_key = "christelle_portfolio_secret_key"
 DB_NAME = "portfolio.db"
 
@@ -142,6 +142,6 @@ def view_messages():
     return output or "<p>No messages yet.</p>"
 
 
-if name == "main":
+if __name__ == "__main__":
     init_db()
     app.run(debug=True)
