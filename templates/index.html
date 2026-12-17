@@ -34,7 +34,7 @@
                 <path d="M18 14 C24 16, 31 21, 27 25 C23 27, 19 20, 18 15 Z" fill="#E695AE"/>
                 <line x1="18" y1="8" x2="18" y2="23" stroke="#5A7F68" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <span>CJR.</span>
+            <span>CJ.</span>
         </a>
         <div class="nav-links">
             <a href="#about">About</a>
@@ -82,7 +82,7 @@
           {% endif %}
         {% endwith %}
 
-        <!-- About Section with Enchanted Root Tendrils -->
+        <!-- About Section -->
         <section id="about" class="rooted-box">
             <svg class="root-tendrils" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M120 0 C118 16, 95 26, 65 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
@@ -94,9 +94,45 @@
             <p>A student learning step by step, growing projects and ideas with curiosity.</p>
         </section>
 
-        <!-- Comments Section -->
+        <!-- Skills Section -->
+        <section id="skills" class="rooted-box">
+            <h2>Skills</h2>
+            {% if grouped_skills %}
+                {% for category, items in grouped_skills.items() %}
+                    <div class="skill-group">
+                        <h3>{{ category }}</h3>
+                        {% for skill in items %}
+                            <div class="skill-card">
+                                <strong>{{ skill["name"] }}</strong>
+                                <p>{{ skill["summary"] }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No skills listed yet.</p>
+            {% endif %}
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="rooted-box">
+            <h2>Projects</h2>
+            {% if projects %}
+                {% for project in projects %}
+                    <div class="project-card">
+                        <h3>{{ project["title"] }}</h3>
+                        <p>{{ project["description"] }}</p>
+                        <small>{{ project["tech_stack"] }}</small>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No projects listed yet.</p>
+            {% endif %}
+        </section>
+
+        <!-- Comments -->
         <section id="comments" class="rooted-box">
-            <h2>Classmate Comments</h2>
+            <h2>Comments &amp; Notes</h2>
             {% if comments %}
                 {% for comment in comments %}
                     <div class="comment-card">
@@ -110,6 +146,26 @@
             {% else %}
                 <p>No comments yet.</p>
             {% endif %}
+        </section>
+
+        <!-- Contact / Leave a Comment Form -->
+        <section id="contact" class="rooted-box">
+            <h2>Say Hello</h2>
+            <form method="POST" action="{{ url_for('home') }}">
+                <div>
+                    <label for="name">Name</label>
+                    <input id="name" type="text" name="name" required>
+                </div>
+                <div>
+                    <label for="email">Gmail / Email</label>
+                    <input id="email" type="email" name="email" required>
+                </div>
+                <div>
+                    <label for="message">Comment or Note</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit">Send Comment</button>
+            </form>
         </section>
     </main>
 </body>
