@@ -140,5 +140,5 @@ def view_messages():
 
 
 if __name__ == "__main__":
-    init_db()
+init_db()
     app.run(debug=True)
