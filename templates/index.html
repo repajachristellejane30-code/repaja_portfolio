@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
     <!-- Subtle floating minimal butterflies in the background -->
     <div class="ambient-butterflies" aria-hidden="true">
         <svg class="float-butterfly b1" viewBox="0 0 36 28">
@@ -16,6 +17,7 @@
             <path d="M18 14 C24 16, 31 21, 27 25 C23 27, 19 20, 18 15 Z" fill="#EAA4B9"/>
             <line x1="18" y1="8" x2="18" y2="23" stroke="#5A7F68" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
+
         <svg class="float-butterfly b2" viewBox="0 0 36 28">
             <path d="M18 13 C13 4, 2 3, 3 12 C4 17, 12 16, 18 14 Z" fill="#FCE4EC"/>
             <path d="M18 14 C12 16, 5 21, 9 25 C13 27, 17 20, 18 15 Z" fill="#F5B7C8"/>
@@ -25,6 +27,7 @@
         </svg>
     </div>
 
+    <!-- Navigation -->
     <nav class="navbar">
         <a href="#top" class="brand">
             <svg class="mini-butterfly" viewBox="0 0 36 28" aria-hidden="true">
@@ -34,20 +37,26 @@
                 <path d="M18 14 C24 16, 31 21, 27 25 C23 27, 19 20, 18 15 Z" fill="#E695AE"/>
                 <line x1="18" y1="8" x2="18" y2="23" stroke="#5A7F68" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <span>CJ.</span>
+            <span>CJR.</span>
         </a>
+
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
+            <a href="#viewer-comments">Comments</a>
             <a href="#contact">Say Hello</a>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <header id="top" class="hero">
         <div class="hero-card">
             <div class="portrait-ring">
-                <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Christelle Jane Repaja" class="portrait">
+                <img src="{{ url_for('static', filename='profile.jpg') }}"
+                     alt="Christelle Jane Repaja"
+                     class="portrait">
+
                 <svg class="perched-butterfly" viewBox="0 0 36 28" aria-hidden="true">
                     <path d="M18 13 C13 4, 2 3, 3 12 C4 17, 12 16, 18 14 Z" fill="#FFF0F5"/>
                     <path d="M18 14 C12 16, 5 21, 9 25 C13 27, 17 20, 18 15 Z" fill="#F5B7C8"/>
@@ -56,6 +65,7 @@
                     <line x1="18" y1="8" x2="18" y2="23" stroke="#4F745D" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
             </div>
+
             <div class="hero-copy">
                 <p class="pill-note">
                     <svg class="tiny-flower" viewBox="0 0 20 20" aria-hidden="true">
@@ -67,6 +77,7 @@
                     </svg>
                     <span>ROOTED IN CURIOSITY</span>
                 </p>
+
                 <h1>Christelle Jane Repaja</h1>
                 <p class="tagline">Learning until that L is silent.</p>
             </div>
@@ -74,99 +85,117 @@
     </header>
 
     <main>
+
+        <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert {{ category }}">{{ message }}</div>
-            {% endfor %}
-          {% endif %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
         {% endwith %}
 
-        <!-- About Section -->
+        <!-- About Section with Enchanted Root Tendrils -->
         <section id="about" class="rooted-box">
             <svg class="root-tendrils" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M120 0 C118 16, 95 26, 65 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M120 0 C124 18, 145 26, 175 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
                 <path d="M480 0 C476 18, 452 26, 422 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M480 0 C484 16, 508 26, 538 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M480 0 C484 18, 505 26, 535 42" fill="none" stroke="#B7D8C2" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
+
             <h2>About Me</h2>
-            <p>A student learning step by step, growing projects and ideas with curiosity.</p>
+            <p>
+                Hello! I'm Christelle Jane Repaja, a curious learner who enjoys
+                exploring new ideas, discovering how things work, and improving
+                my skills one step at a time.
+            </p>
         </section>
 
         <!-- Skills Section -->
         <section id="skills" class="rooted-box">
-            <h2>Skills</h2>
-            {% if grouped_skills %}
-                {% for category, items in grouped_skills.items() %}
-                    <div class="skill-group">
-                        <h3>{{ category }}</h3>
-                        {% for skill in items %}
-                            <div class="skill-card">
-                                <strong>{{ skill["name"] }}</strong>
-                                <p>{{ skill["summary"] }}</p>
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% endfor %}
-            {% else %}
-                <p>No skills listed yet.</p>
-            {% endif %}
+            <h2>My Skills</h2>
+
+            {% for category, items in grouped_skills.items() %}
+                <div class="skill-category">
+                    <h3>{{ category }}</h3>
+
+                    {% for skill in items %}
+                        <div class="skill-item">
+                            <h4>{{ skill['name'] }}</h4>
+                            <p>{{ skill['summary'] }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
         </section>
 
         <!-- Projects Section -->
         <section id="projects" class="rooted-box">
-            <h2>Projects</h2>
-            {% if projects %}
+            <h2>My Projects</h2>
+
+            <div class="projects-container">
                 {% for project in projects %}
                     <div class="project-card">
-                        <h3>{{ project["title"] }}</h3>
-                        <p>{{ project["description"] }}</p>
-                        <small>{{ project["tech_stack"] }}</small>
+                        <h3>{{ project['title'] }}</h3>
+                        <p>{{ project['description'] }}</p>
+                        <span>{{ project['tech_stack'] }}</span>
                     </div>
                 {% endfor %}
+            </div>
+        </section>
+
+        <!-- Viewer Comments Section -->
+        <section id="viewer-comments" class="rooted-box">
+            <h2>Little Notes from Visitors</h2>
+            <p>Every little message makes this garden more meaningful.</p>
+
+            {% if messages %}
+                <div class="comments-container">
+                    {% for msg in messages %}
+                        <div class="comment-card">
+                            <h3>{{ msg['name'] | e }}</h3>
+                            <p>{{ msg['content'] | e }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
             {% else %}
-                <p>No projects listed yet.</p>
+                <p>Our garden is still waiting for its first little note!</p>
             {% endif %}
         </section>
 
-        <!-- Comments -->
-        <section id="comments" class="rooted-box">
-            <h2>Comments &amp; Notes</h2>
-            {% if comments %}
-                {% for comment in comments %}
-                    <div class="comment-card">
-                        <p>
-                            <strong>{{ comment["name"] }}</strong>
-                            <span>({{ comment["email"] }})</span>
-                        </p>
-                        <p>{{ comment["content"] }}</p>
-                    </div>
-                {% endfor %}
-            {% else %}
-                <p>No comments yet.</p>
-            {% endif %}
-        </section>
-
-        <!-- Contact / Leave a Comment Form -->
+        <!-- Contact Section -->
         <section id="contact" class="rooted-box">
             <h2>Say Hello</h2>
+            <p>Have something to share? Leave a little note in my garden.</p>
+
             <form method="POST" action="{{ url_for('home') }}">
-                <div>
-                    <label for="name">Name</label>
-                    <input id="name" type="text" name="name" required>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
                 </div>
-                <div>
-                    <label for="email">Gmail / Email</label>
-                    <input id="email" type="email" name="email" required>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
                 </div>
-                <div>
-                    <label for="message">Comment or Note</label>
-                    <textarea id="message" name="message" rows="4" required></textarea>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-                <button type="submit">Send Comment</button>
+
+                <button type="submit">Send Your Note</button>
             </form>
         </section>
+
     </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Christelle Jane Repaja. All rights reserved.</p>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+
 </body>
 </html>
